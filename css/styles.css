@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap');
+:root{
+    --orange: #ffa500;
+}
+*{
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-transform: capitalize;
+    outline: none;
+    border: none;
+    text-decoration: none;
+    transition: all .2s linear;
+}
+*::selection{
+    background: var(--orange);
+    color: #fff;
+}
+html{
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
+}
+.btn{
+    display:inline-block;
+    margin-top: 1rem;
+    background: var(--orange);
+    color: #fff;
+    padding: .8rem 3rem;
+    border: .2rem solid var(--orange);
+    cursor: pointer;
+    font-size: 1.7rem;
+    border-radius: .3rem;
+}
+.btn:hover{
+    background: rgba(255, 165, 0, 0.2);
+    border-color: var(--orange);
+}
+header{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #333;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 9%;
+}
+header .logo{
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: bolder;
+    text-transform: uppercase;
+}
+header .logo span{
+    color: var(--orange);
+}
+
+/* NAVBAR: use flex + gap for consistent spacing */
+header .navbar{
+    display: flex;
+    align-items: center;
+    gap: 4rem; /* adjust this value to increase/decrease spacing between nav links */
+}
+header .navbar a{
+    color: #fff;
+    font-size: 1.7rem;
+    margin: 0; /* gap now controls spacing */
+    white-space: nowrap;
+}
+header .navbar a:hover{
+    color: var(--orange);
+}
+
+/* ICONS */
+header .icons i{
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    margin-left: 2rem;
+}
+header .icons i:hover{
+    color: var(--orange);
+}
+
+/* SEARCH BAR */
+header .search-bar-container{
+    position:absolute;
+    top:100%; left:0; right:0;
+    padding: 1.5rem 2rem;
+    background: #333;
+    border-top: .1rem solid rgba(255, 255, 255, 2);
+    display: flex;
+    align-items: center;
+    z-index: 1001;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+header .search-bar-container.active{
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+header .search-bar-container #search-bar{
+    width: 100%;
+    padding: 1rem;
+    text-transform: none;
+    font-size: 1.7rem;
+    border-radius: .5rem;
+}
+header .search-bar-container label{
+    color:#fff;
+    cursor: pointer;
+    font-size: 3rem;
+    margin-left: 1.5rem;
+}
+header .search-bar-container label:hover{
+    color: var(--orange);
+}
+
+/* keep small body so demo area not huge */
+body{
+    min-height: 20rem;
+}
+
+/* LOGIN FORM - cleaned, compact and responsive */
+.login-form-container{
+    position : fixed;
+    top:-120%; left:0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0,0,0,.65); /* slightly transparent overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem; /* allow space on very small screens */
+}
+.login-form-container.active{
+    top:0;
+}
+
+/* Form card */
+.login-form-container form{
+    margin: 0; /* center handled by container */
+    padding: 2.4rem 3rem;
+    border-radius: .6rem;
+    background: #fff;
+    width: 42rem; /* desktop width */
+    max-width: calc(100% - 3.2rem); /* responsive */
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    position: relative;
+}
+
+/* Title */
+.login-form-container form h3{
+    font-size: 2.6rem;
+    color: #333;
+    text-transform: unset;
+    text-align: center;
+    margin-bottom: 1.6rem;
+    font-weight: 700;
+}
+
+/* Inputs */
+.login-form-container form .box{
+    width: 100%;
+    padding: 1rem 1.1rem;
+    font-size: 1.6rem;
+    color: #333;
+    margin: 1.2rem 0; /* reduced from 6rem */
+    text-transform: none;
+    border: .12rem solid rgba(0,0,0,.12);
+    border-radius: .35rem;
+    background: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* Focus */
+.login-form-container form .box:focus{
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px rgba(255,165,0,0.06);
+}
+
+/* Submit button styling inside form */
+.login-form-container form .btn{
+    display: block;
+    width: 100%;
+    padding: 1rem 0;
+    margin-top: 1rem;
+    background: var(--orange);
+    color: #fff;
+    font-size: 1.7rem;
+    border-radius: .35rem;
+    cursor: pointer;
+    border: none;
+}
+
+/* checkbox and labels */
+.login-form-container form .remember-row{
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    margin: 0.9rem 0;
+    font-size: 1.5rem;
+    color:#333;
+}
+.login-form-container form #remember{
+    width: 1.4rem;
+    height: 1.4rem;
+    accent-color: var(--orange);
+    cursor: pointer;
+}
+
+/* small helper text and links */
+.login-form-container form p{
+    padding: .5rem 0;
+    font-size: 1.4rem;
+    color: #666;
+    margin: .4rem 0;
+}
+.login-form-container form p a{
+    color: var(--orange);
+    font-weight: 600;
+}
+.login-form-container form p a:hover{
+    color: #333;
+    text-decoration: underline;
+}
+
+/* Close button (X) - positioned top-right corner of viewport overlay for clear visibility */
+.login-form-container #form-close{
+    position: absolute;
+    top: 1.2rem;
+    right: 1.6rem;
+    font-size: 4.2rem;
+    color: #fff;
+    cursor: pointer;
+    background: transparent;
+    line-height: 1;
+}
+
+/* MENU BAR (hamburger) */
+#menu-bar{
+    color:#fff;
+    border: .1rem solid #fff;
+    border-radius: .5rem;
+    font-size: 3rem;
+    padding: .5rem 1.2rem;
+    cursor: pointer;
+    display: none; /* will show on small screens */
+}
+
+/* MOBILE NAVBAR OPEN STATE (hidden by default, shown via .active class and JS toggle) */
+header .navbar.active{
+    display: flex;
+}
+
+/* media queries: responsive breakpoints */
+@media (max-width: 1200px) {
+    header{
+        padding: 1.3rem 6%;
+    }
+    header .navbar{
+        gap: 3rem;
+    }
+    header .navbar a{
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 991px) {
+    header{
+        padding: 1.2rem 5%;
+    }
+    header .navbar{
+        gap: 2.5rem;
+    }
+    header .navbar a{
+        font-size: 1.55rem;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    header{
+        padding: 1rem 4%;
+    }
+
+    /* hide horizontal navbar and use mobile menu */
+    header .navbar{
+        display: none;
+    }
+
+    /* show menu button */
+    #menu-bar{
+        display: block;
+    }
+
+    /* reduce icon spacing */
+    header .icons i{
+        margin-left: 1rem;
+        font-size: 2.2rem;
+    }
+
+    /* smaller logo */
+    header .logo{
+        font-size: 2rem;
+    }
+
+    /* mobile dropdown when menu clicked (use .navbar.active) */
+    header .navbar.active{
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #333;
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem 2rem;
+        z-index: 1000;
+    }
+    header .navbar.active a{
+        padding: .9rem 0;
+        border-bottom: 1px solid rgba(255,255,255,.05);
+        color: #fff;
+        font-size: 1.6rem;
+    }
+
+    /* Login form on small screens: narrower, close button moved inside top-right of form */
+    .login-form-container form{
+        width: 92%;
+        padding: 1.6rem 1.6rem;
+    }
+    .login-form-container form h3{
+        font-size: 2.2rem;
+    }
+    .login-form-container #form-close{
+        top: .9rem;
+        right: 1rem;
+        font-size: 3.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    html{
+        font-size: 50%;
+    }
+    header .logo{
+        font-size: 1.8rem;
+    }
+    header .icons i{
+        font-size: 2rem;
+    }
+
+    /* tighten nav gap when forced to show horizontally for very small widths (rare) */
+    header .navbar{
+        gap: 1.5rem;
+    }
+
+    /* tighten spacing in form on very small phones */
+    .login-form-container form{
+        padding: 1.2rem 1.2rem;
+    }
+    .login-form-container form .box{
+        margin: .9rem 0;
+        font-size: 1.5rem;
+    }
+    .login-form-container form .btn{
+        padding: .85rem 0;
+        font-size: 1.6rem;
+    }
+}
+
+/* small UX niceties */
+header .navbar a:focus,
+header .navbar a:active{
+    outline: none;
+    color: var(--orange);
+}
