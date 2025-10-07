@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Packages - OCEANONE</title>
+
+    <!-- Font Awesome CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS File Link -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Header (same as index.html for consistency) -->
+<header>
+    <div id="menu-bar" class="fas fas fa-bars"></div>
+    <a href="index.html" class="logo"><span>O</span>CEAN<span>O</span>NE</a>
+
+    <nav class="navbar">
+        <a href="index.html#home">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="package.html" class="active">Package</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="icons">
+        <i class="fas fa-search" id="search-btn"></i>
+        <i class="fas fa-user" id="login-btn"></i>
+    </div>
+    <form action="" class="search-bar-container">
+        <input type="search" id="search-bar" placeholder="search here...">
+        <label for="search-bar" class="fas fa-search"></label>
+    </form>
+</header>
+
+<!-- Package Section -->
+<section id="package" class="home" style="background: linear-gradient(180deg, rgba(2,12,27,0.9), rgba(2,12,27,0.75));">
+    <div class="content" style="max-width: 110rem; padding: 3rem; text-align: left;">
+        <h1 style="text-transform: none; font-size: 3.6rem; margin-bottom: .8rem; color: #fff;">Our Packages</h1>
+        <p style="font-size: 1.9rem; color: #fff; margin-bottom: 2rem;">
+            Choose from thoughtfully designed packages built for relaxation, adventure, and business needs. Each package
+            includes transparent pricing and clear benefits so you can pick what fits you best.
+        </p>
+
+        <div style="display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));">
+            <!-- Basic Package -->
+            <div style="background: rgba(255,255,255,0.04); padding: 2rem; border-radius: .6rem;">
+                <h2 style="font-size: 2.2rem; color: var(--orange); margin-bottom: .4rem;">Basic</h2>
+                <p style="font-size: 1.5rem; color: #fff; margin-bottom: .8rem;"><strong>Price:</strong> $99 / night</p>
+                <ul style="font-size: 1.45rem; color: #fff; line-height: 1.8; margin-left: 1.2rem;">
+                    <li>Comfort room with ocean-adjacent view</li>
+                    <li>Complimentary breakfast for one</li>
+                    <li>Free Wi-Fi and parking</li>
+                    <li>Access to shared lounge</li>
+                </ul>
+                <div style="margin-top: 1rem;">
+                    <a href="index.html#book" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Standard Package -->
+            <div style="background: rgba(255,255,255,0.04); padding: 2rem; border-radius: .6rem;">
+                <h2 style="font-size: 2.2rem; color: var(--orange); margin-bottom: .4rem;">Standard</h2>
+                <p style="font-size: 1.5rem; color: #fff; margin-bottom: .8rem;"><strong>Price:</strong> $179 / night</p>
+                <ul style="font-size: 1.45rem; color: #fff; line-height: 1.8; margin-left: 1.2rem;">
+                    <li>Ocean-view room or balcony</li>
+                    <li>Complimentary breakfast for two</li>
+                    <li>Guided coastal tour (one per stay)</li>
+                    <li>Late checkout (subject to availability)</li>
+                </ul>
+                <div style="margin-top: 1rem;">
+                    <a href="index.html#book" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Premium Package -->
+            <div style="background: rgba(255,255,255,0.04); padding: 2rem; border-radius: .6rem;">
+                <h2 style="font-size: 2.2rem; color: var(--orange); margin-bottom: .4rem;">Premium</h2>
+                <p style="font-size: 1.5rem; color: #fff; margin-bottom: .8rem;"><strong>Price:</strong> $299 / night</p>
+                <ul style="font-size: 1.45rem; color: #fff; line-height: 1.8; margin-left: 1.2rem;">
+                    <li>Executive ocean-front suite</li>
+                    <li>All meals included & welcome champagne</li>
+                    <li>Private guided tour or charter (half day)</li>
+                    <li>Priority booking & concierge services</li>
+                </ul>
+                <div style="margin-top: 1rem;">
+                    <a href="index.html#book" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="height: 1.8rem;"></div>
+
+        <section style="background: rgba(255,255,255,0.06); padding: 1.6rem; border-radius: .6rem;">
+            <h3 style="font-size: 2rem; color: var(--orange); margin-bottom: .6rem;">Custom & Corporate Packages</h3>
+            <p style="font-size: 1.55rem; color: #fff; line-height: 1.6;">
+                Need a tailored package for events, groups, or corporate retreats? We build custom itineraries that
+                combine lodging, transport, team activities, and catering. Contact our sales team for a quote and
+                walkthrough of options.
+            </p>
+            <div style="margin-top: .8rem;">
+                <a href="contact.html" class="btn">Contact Sales</a>
+            </div>
+        </section>
+
+        <div style="height: 2rem;"></div>
+
+        <a href="index.html#home" class="btn" style="text-transform: none;">Back to Home</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer" style="background: #222; color: #fff; padding: 3rem 9%;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 3rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;">
+    <div style="min-width: 18rem;">
+      <a href="index.html" class="logo" style="color: #fff; font-size: 2.2rem; font-weight: 700; text-transform: uppercase; text-decoration: none;">
+        <span style="color: var(--orange);">O</span>CEAN<span style="color: var(--orange);">O</span>NE
+      </a>
+      <p style="color: #ddd; margin-top: 1rem; font-size: 1.4rem; max-width: 34rem;">
+        OCEANONE — premier ocean services and hospitality. Exceptional experiences, sustainable practices, and warm coastal hospitality.
+      </p>
+    </div>
+
+    <div style="min-width: 14rem;">
+      <h4 style="color: var(--orange); font-size: 1.8rem; margin-bottom: .8rem;">Quick Links</h4>
+      <ul style="list-style: none; padding: 0; margin: 0; font-size: 1.5rem; color: #fff; line-height: 2.2;">
+        <li><a href="index.html#home" style="color: #fff; text-decoration: none;">Home</a></li>
+        <li><a href="about.html" style="color: #fff; text-decoration: none;">About Us</a></li>
+        <li><a href="package.html" style="color: #fff; text-decoration: none;">Package</a></li>
+        <li><a href="contact.html" style="color: #fff; text-decoration: none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <div style="min-width: 18rem;">
+      <h4 style="color: var(--orange); font-size: 1.8rem; margin-bottom: .8rem;">Contact</h4>
+      <p style="color: #ddd; font-size: 1.45rem; margin: 0.2rem 0;"><strong>Phone:</strong> +1 (555) 123-4567</p>
+      <p style="color: #ddd; font-size: 1.45rem; margin: 0.2rem 0;"><strong>Email:</strong> <a href="mailto:info@oceanone.example" style="color:var(--orange); text-decoration:none;">info@oceanone.example</a></p>
+      <div style="margin-top: .8rem;">
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-twitter fa-lg"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid rgba(255,255,255,0.04); margin-top: 2rem; padding-top: 1.6rem; text-align: center; color: #bbb; font-size: 1.4rem;">
+    &copy; <span id="year-package"></span> OCEANONE. All rights reserved.
+  </div>
+
+  <script>
+    (function(){ var y = new Date().getFullYear(); var el = document.getElementById('year-package'); if(el) el.textContent = y; })();
+  </script>
+</footer>
+
+<!-- login form container kept identical to index.html for JS compatibility -->
+<div class="login-form-container">
+    <i class="fas fa-times" id="form-close"></i>
+    <form action="">
+        <h3>login</h3>
+        <input type="email" class="box" placeholder="enter your email">
+        <input type="password" class="box" placeholder="enter your password">
+        <input type="submit" value="login now" class="btn">
+        <div class="remember-row">
+            <input type="checkbox" id="remember">
+            <label for="remember" style="font-size:1.5rem; color:#333;">remember me</label>
+        </div>
+        <p>forget password? <a href="#">click here</a></p>
+        <p>don't have an account? <a href="#">register now</a></p>
+    </form>
+</div>
+
+<!-- Custom JS File Link -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

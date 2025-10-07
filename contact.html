@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact Us - OCEANONE</title>
+
+    <!-- Font Awesome CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS File Link -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Header (kept identical to index.html so CSS/JS behave the same) -->
+<header>
+    <div id="menu-bar" class="fas fas fa-bars"></div>
+    <a href="index.html" class="logo"><span>O</span>CEAN<span>O</span>NE</a>
+
+    <nav class="navbar">
+        <a href="index.html#home">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#book">Book Now</a>
+        <a href="index.html#service">Our Services</a>
+        <a href="package.html">Package</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <div class="icons">
+        <i class="fas fa-search" id="search-btn"></i>
+        <i class="fas fa-user" id="login-btn"></i>
+    </div>
+    <form action="" class="search-bar-container">
+        <input type="search" id="search-bar" placeholder="search here...">
+        <label for="search-bar" class="fas fa-search"></label>
+    </form>
+</header>
+<!-- Header End -->
+
+<!-- Contact Section -->
+<section id="contact" class="home" style="background: linear-gradient(180deg, rgba(2,12,27,0.9), rgba(2,12,27,0.75));">
+    <div class="content" style="max-width: 110rem; padding: 3rem; text-align: left;">
+        <h1 style="text-transform: none; font-size: 3.6rem; margin-bottom: .8rem; color: #fff;">Contact Us</h1>
+        <p style="font-size: 1.9rem; color: #fff; margin-bottom: 2rem;">
+            We're here to help. Reach out with questions about bookings, packages, events, or partnerships.
+            Use the form, call us, or visit our location shown on the map below.
+        </p>
+
+        <div style="display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr));">
+            <!-- Contact Info -->
+            <div style="background: rgba(255,255,255,0.04); padding: 2rem; border-radius: .6rem; color: #fff;">
+                <h2 style="font-size: 2.2rem; color: var(--orange); margin-bottom: .6rem;">Get in touch</h2>
+                <p style="font-size: 1.55rem; line-height: 1.6;">
+                    <strong>Address:</strong> 123 Oceanfront Avenue, Seaside City, CO 12345
+                </p>
+                <p style="font-size: 1.55rem; line-height: 1.6;">
+                    <strong>Phone:</strong> +1 (555) 123-4567
+                </p>
+                <p style="font-size: 1.55rem; line-height: 1.6;">
+                    <strong>Email:</strong> <a href="mailto:info@oceanone.example" style="color:var(--orange);">info@oceanone.example</a>
+                </p>
+
+                <div style="height: 1rem;"></div>
+
+                <h3 style="font-size: 1.9rem; color: var(--orange); margin-bottom: .6rem;">Opening Hours</h3>
+                <p style="font-size:1.45rem; line-height:1.6;">
+                    Mon - Fri: 8:00 AM — 8:00 PM<br>
+                    Sat - Sun: 9:00 AM — 10:00 PM
+                </p>
+
+                <div style="height: 1rem;"></div>
+
+                <h3 style="font-size: 1.9rem; color: var(--orange); margin-bottom: .6rem;">Follow Us</h3>
+                <p style="font-size:1.45rem;">
+                    <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-twitter fa-lg"></i></a>
+                </p>
+            </div>
+
+            <!-- Contact Form -->
+            <div style="background: rgba(255,255,255,0.04); padding: 2rem; border-radius: .6rem; color: #fff;">
+                <h2 style="font-size: 2.2rem; color: var(--orange); margin-bottom: .6rem;">Send us a message</h2>
+                <form action="#" method="post" style="display: grid; gap: 1rem;">
+                    <input type="text" name="name" class="box" placeholder="Your full name" required style="font-size:1.5rem;">
+                    <input type="email" name="email" class="box" placeholder="Your email address" required style="font-size:1.5rem;">
+                    <input type="text" name="subject" class="box" placeholder="Subject" required style="font-size:1.5rem;">
+                    <textarea name="message" class="box" placeholder="Write your message..." rows="6" required style="resize: vertical; font-size:1.5rem;"></textarea>
+                    <div style="display:flex; gap:1rem; align-items:center;">
+                        <input type="submit" value="Send Message" class="btn" style="padding:.8rem 2rem;">
+                        <input type="reset" value="Reset" class="btn" style="background:transparent; color:#fff; border-color:#fff;">
+                    </div>
+                </form>
+                <p style="font-size:1.4rem; color:#ddd; margin-top:.8rem;">We'll respond within 1-2 business days.</p>
+            </div>
+        </div>
+
+        <div style="height: 1.8rem;"></div>
+
+        <!-- Map -->
+        <section style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: .6rem;">
+            <h3 style="font-size: 2rem; color: var(--orange); margin-bottom: .6rem;">Find us on the map</h3>
+            <div style="width:100%; height: 30rem; border-radius: .6rem; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.45);">
+                <iframe
+                    src="https://www.google.com/maps?q=37.7749,-122.4194&z=13&output=embed"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+        <div style="height: 2rem;"></div>
+
+        <a href="index.html#home" class="btn" style="text-transform: none;">Back to Home</a>
+    </div>
+</section>
+<!-- Contact Section End -->
+
+<!-- Footer -->
+<footer class="site-footer" style="background: #222; color: #fff; padding: 3rem 9%;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 3rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;">
+    <div style="min-width: 18rem;">
+      <a href="index.html" class="logo" style="color: #fff; font-size: 2.2rem; font-weight: 700; text-transform: uppercase; text-decoration: none;">
+        <span style="color: var(--orange);">O</span>CEAN<span style="color: var(--orange);">O</span>NE
+      </a>
+      <p style="color: #ddd; margin-top: 1rem; font-size: 1.4rem; max-width: 34rem;">
+        OCEANONE — premier ocean services and hospitality. Exceptional experiences, sustainable practices, and warm coastal hospitality.
+      </p>
+    </div>
+
+    <div style="min-width: 14rem;">
+      <h4 style="color: var(--orange); font-size: 1.8rem; margin-bottom: .8rem;">Quick Links</h4>
+      <ul style="list-style: none; padding: 0; margin: 0; font-size: 1.5rem; color: #fff; line-height: 2.2;">
+        <li><a href="index.html#home" style="color: #fff; text-decoration: none;">Home</a></li>
+        <li><a href="about.html" style="color: #fff; text-decoration: none;">About Us</a></li>
+        <li><a href="package.html" style="color: #fff; text-decoration: none;">Package</a></li>
+        <li><a href="contact.html" style="color: #fff; text-decoration: none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <div style="min-width: 18rem;">
+      <h4 style="color: var(--orange); font-size: 1.8rem; margin-bottom: .8rem;">Contact</h4>
+      <p style="color: #ddd; font-size: 1.45rem; margin: 0.2rem 0;"><strong>Phone:</strong> +1 (555) 123-4567</p>
+      <p style="color: #ddd; font-size: 1.45rem; margin: 0.2rem 0;"><strong>Email:</strong> <a href="mailto:info@oceanone.example" style="color:var(--orange); text-decoration:none;">info@oceanone.example</a></p>
+      <div style="margin-top: .8rem;">
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-twitter fa-lg"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid rgba(255,255,255,0.04); margin-top: 2rem; padding-top: 1.6rem; text-align: center; color: #bbb; font-size: 1.4rem;">
+    &copy; <span id="year-contact"></span> OCEANONE. All rights reserved.
+  </div>
+
+  <script>
+    (function(){ var y = new Date().getFullYear(); var el = document.getElementById('year-contact'); if(el) el.textContent = y; })();
+  </script>
+</footer>
+
+<!-- Login form container -->
+<div class="login-form-container">
+    <i class="fas fa-times" id="form-close"></i>
+    <form action="">
+        <h3>login</h3>
+        <input type="email" class="box" placeholder="enter your email">
+        <input type="password" class="box" placeholder="enter your password">
+        <input type="submit" value="login now" class="btn">
+        <div class="remember-row">
+            <input type="checkbox" id="remember">
+            <label for="remember" style="font-size:1.5rem; color:#333;">remember me</label>
+        </div>
+        <p>forget password? <a href="#">click here</a></p>
+        <p>don't have an account? <a href="#">register now</a></p>
+    </form>
+</div>
+
+<!-- Custom JS File Link -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

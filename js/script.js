@@ -5,6 +5,16 @@ let searchbar = document.querySelector('.search-bar-container');
 let loginform = document.querySelector('.login-form-container');
 let formbtn = document.querySelector('#login-btn');
 let formclose = document.querySelector('#form-close');
+let videoBtn = document.querySelectorAll('.vid-btn');
+
+videoBtn.forEach(btn => {
+  btn.addEventListener('click',()=>{
+    document.querySelector('.controls .active').classList.remove('active');
+    btn.classList.add('active');
+    let src=btn.getAttribute('data-src');
+    document.querySelector('#video-slider').src = src;
+  })
+});
 
 const menuBar = document.querySelector('#menu-bar');
 const navbar = document.querySelector('.navbar');

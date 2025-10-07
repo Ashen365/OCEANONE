@@ -6,7 +6,7 @@
     <title>OCEANONE</title>
 
     <!-- Font Awesome CDN Link -->
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS File Link -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -14,13 +14,15 @@
 <!-- Header Section Starts -->
 <header>
     <div id="menu-bar" class="fas fas fa-bars"></div>
-    <a href="#" class="logo"><span>O</span>CEAN<span>O</span>NE</a>
+    <a href="index.html" class="logo"><span>O</span>CEAN<span>O</span>NE</a>
 
     <nav class="navbar">
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#package">Package</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html#home">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#book">Book Now</a>
+        <a href="index.html#service">Our Services</a>
+        <a href="package.html">Package</a>
+        <a href="contact.html">Contact</a>
     </nav>
 
     <div class="icons">
@@ -32,21 +34,86 @@
         <label for="search-bar" class="fas fa-search"></label>
     </form>
 </header>
- <!-- Header Section end -->
- <!-- login form container -->
-    <div class="login-form-container">
-        <i class="fas fa-times" id="form-close"></i>
-        <form action="">
-            <h3>login</h3>
-            <input type="email" class="box" placeholder="enter your email">
-            <input type="password" class="box" placeholder="enter your password">
-            <input type="submit" value="login now" class="btn">
-            <input type="checkbox" id="remember">
-            <label for="remember">remember me</label>
-            <p>forget password? <a href="#">click here</a></p>
-            <p>don't have an account? <a href="#">register now</a></p>
-        </form>
+<!-- Header Section end -->
+<!-- Home Section Start-->
 
+<section class="home" id="home">
+    <div class="content">
+        <h1>Welcome to OCEANONE</h1>
+        <p>Your one-stop solution for all ocean-related services.</p>
+        <a href="about.html" class="btn">Discover More</a>
+    </div>
+    <div class="controls">
+        <span class="vid-btn active" data-src="images/vid-1.mp4"></span>
+        <span class="vid-btn" data-src="images/vid-2.mp4"></span>
+        <span class="vid-btn" data-src="images/vid-3.mp4"></span>
+        <span class="vid-btn" data-src="images/vid-4.mp4"></span>
+        <span class="vid-btn" data-src="images/vid-5.mp4"></span>
+        <span class="vid-btn" data-src="images/vid-6.mp4"></span>
+        <span class="vid-btn" data-src="images/vid-7.mp4"></span>
+    </div>
+    <div class="video-container">
+        <video src="images/vid-1.mp4" id="video-slider" loop autoplay muted></video>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer" style="background: #222; color: #fff; padding: 3rem 9%;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 3rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;">
+    <div style="min-width: 18rem;">
+      <a href="index.html" class="logo" style="color: #fff; font-size: 2.2rem; font-weight: 700; text-transform: uppercase; text-decoration: none;">
+        <span style="color: var(--orange);">O</span>CEAN<span style="color: var(--orange);">O</span>NE
+      </a>
+      <p style="color: #ddd; margin-top: 1rem; font-size: 1.4rem; max-width: 34rem;">
+        OCEANONE — premier ocean services and hospitality. Exceptional experiences, sustainable practices, and warm coastal hospitality.
+      </p>
+    </div>
+
+    <div style="min-width: 14rem;">
+      <h4 style="color: var(--orange); font-size: 1.8rem; margin-bottom: .8rem;">Quick Links</h4>
+      <ul style="list-style: none; padding: 0; margin: 0; font-size: 1.5rem; color: #fff; line-height: 2.2;">
+        <li><a href="index.html#home" style="color: #fff; text-decoration: none;">Home</a></li>
+        <li><a href="about.html" style="color: #fff; text-decoration: none;">About Us</a></li>
+        <li><a href="package.html" style="color: #fff; text-decoration: none;">Package</a></li>
+        <li><a href="contact.html" style="color: #fff; text-decoration: none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <div style="min-width: 18rem;">
+      <h4 style="color: var(--orange); font-size: 1.8rem; margin-bottom: .8rem;">Contact</h4>
+      <p style="color: #ddd; font-size: 1.45rem; margin: 0.2rem 0;"><strong>Phone:</strong> +1 (555) 123-4567</p>
+      <p style="color: #ddd; font-size: 1.45rem; margin: 0.2rem 0;"><strong>Email:</strong> <a href="mailto:info@oceanone.example" style="color:var(--orange); text-decoration:none;">info@oceanone.example</a></p>
+      <div style="margin-top: .8rem;">
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" style="color:#fff; margin-right:1rem;"><i class="fab fa-twitter fa-lg"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid rgba(255,255,255,0.04); margin-top: 2rem; padding-top: 1.6rem; text-align: center; color: #bbb; font-size: 1.4rem;">
+    &copy; <span id="year-index"></span> OCEANONE. All rights reserved.
+  </div>
+
+  <script>
+    (function(){ var y = new Date().getFullYear(); var el = document.getElementById('year-index'); if(el) el.textContent = y; })();
+  </script>
+</footer>
+
+<!-- login form container -->
+<div class="login-form-container">
+    <i class="fas fa-times" id="form-close"></i>
+    <form action="">
+        <h3>login</h3>
+        <input type="email" class="box" placeholder="enter your email">
+        <input type="password" class="box" placeholder="enter your password">
+        <input type="submit" value="login now" class="btn">
+        <input type="checkbox" id="remember">
+        <label for="remember">remember me</label>
+        <p>forget password? <a href="#">click here</a></p>
+        <p>don't have an account? <a href="#">register now</a></p>
+    </form>
+</div>
 
 <!-- Custom JS File Link -->
 <script src="js/script.js"></script>
