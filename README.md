@@ -41,3 +41,5 @@ Pages included: Home (index.html), About (about.html), Packages (package.html), 
 - All inline page CSS was moved into `css/styles.css` for maintainability.
 - The large fixed page height issue was fixed: `body { height: auto; min-height: 100vh; }` (previously `height: 300rem`) to prevent a large white gap below the footer.
 - Hero sections on About / Package / Contact were aligned to match the home hero (using `.home` and `.content` classes), and a consistent footer was added
+
+<!-- Failed to upload "Final Demo Circle  Book.mp4" -->
