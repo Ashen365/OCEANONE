@@ -1,563 +1,839 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
 :root{
-    --orange: #ffa500;
+    --primary: #ff6b35;
+    --primary-light: #ff8a65;
+    --primary-dark: #e55722;
+    --secondary: #2c5aa0;
+    --accent: #00d4aa;
+    --dark: #1a1a1a;
+    --dark-light: #2d2d2d;
+    --text-light: #f5f5f5;
+    --text-dark: #333;
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow: rgba(0, 0, 0, 0.25);
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 *{
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Inter', sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    text-transform: capitalize;
     outline: none;
     border: none;
     text-decoration: none;
-    transition: all .2s linear;
+    transition: var(--transition);
 }
+
 *::selection{
-    background: var(--orange);
+    background: var(--primary);
     color: #fff;
 }
+
 html{
     font-size: 62.5%;
     overflow-x: hidden;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 8rem;
     scroll-behavior: smooth;
 }
+
+body{
+    min-height: 100vh;
+    height: auto;
+    background: var(--dark);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* SCROLLBAR STYLING */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* SECTION STYLING */
 section{
-    padding: 2rem 9%;
-    /* remove extra bottom padding so sections don't create large gaps before footer */
-    padding-bottom: 0;
+    padding: 8rem 9%;
+    position: relative;
 }
+
+/* MODERN BUTTON STYLES */
 .btn{
-    display:inline-block;
-    margin-top: 1rem;
-    background: var(--orange);
+    display: inline-block;
+    margin-top: 2rem;
+    background: linear-gradient(45deg, var(--primary), var(--primary-light));
     color: #fff;
-    padding: .8rem 3rem;
-    border: .2rem solid var(--orange);
+    padding: 1.4rem 3.5rem;
+    border: 2px solid transparent;
     cursor: pointer;
-    font-size: 1.7rem;
-    border-radius: .3rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
 }
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: var(--transition);
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
 .btn:hover{
-    background: rgba(255, 165, 0, 0.2);
-    border-color: var(--orange);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
 }
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* GLASSMORPHISM HEADER */
 header{
     position: fixed;
-    top: 0; left: 0; right: 0;
-    background: #333;
+    top: 0; 
+    left: 0; 
+    right: 0;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
     z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.5rem 9%;
-}
-header .logo{
-    color: #fff;
-    font-size: 2.5rem;
-    font-weight: bolder;
-    text-transform: uppercase;
-}
-header .logo span{
-    color: var(--orange);
+    padding: 2rem 9%;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* NAVBAR: use flex + gap for consistent spacing */
+/* ANIMATED LOGO */
+header .logo{
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+header .logo span{
+    color: var(--primary);
+    text-shadow: 0 0 20px var(--primary);
+}
+
+header .logo:hover {
+    transform: scale(1.05);
+}
+
+/* MODERN NAVBAR */
 header .navbar{
     display: flex;
     align-items: center;
-    gap: 4rem; /* adjust this value to increase/decrease spacing between nav links */
+    gap: 4rem;
 }
+
 header .navbar a{
     color: #fff;
-    font-size: 1.7rem;
-    margin: 0; /* gap now controls spacing */
+    font-size: 1.6rem;
+    font-weight: 500;
     white-space: nowrap;
-}
-header .navbar a:hover{
-    color: var(--orange);
+    position: relative;
+    text-transform: capitalize;
 }
 
-/* ICONS */
+header .navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -8px;
+    left: 50%;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    transition: var(--transition);
+    border-radius: 2px;
+}
+
+header .navbar a:hover::after,
+header .navbar a.active::after {
+    width: 100%;
+    left: 0;
+}
+
+header .navbar a:hover{
+    color: var(--primary);
+}
+
+/* MODERN ICONS */
+header .icons {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
 header .icons i{
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     color: #fff;
     cursor: pointer;
-    margin-left: 2rem;
-}
-header .icons i:hover{
-    color: var(--orange);
+    padding: 1rem;
+    border-radius: 50%;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
 }
 
-/* SEARCH BAR */
+header .icons i:hover{
+    color: var(--primary);
+    background: rgba(255, 107, 53, 0.1);
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.2);
+}
+
+/* ENHANCED SEARCH BAR */
 header .search-bar-container{
-    position:absolute;
-    top:100%; left:0; right:0;
-    padding: 1.5rem 2rem;
-    background: #333;
-    border-top: .1rem solid rgba(255, 255, 255, 2);
+    position: absolute;
+    top: 100%; 
+    left: 0; 
+    right: 0;
+    padding: 2rem;
+    background: rgba(26, 26, 26, 0.98);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     z-index: 1001;
     clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
+
 header .search-bar-container.active{
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
+
 header .search-bar-container #search-bar{
     width: 100%;
-    padding: 1rem;
-    text-transform: none;
-    font-size: 1.7rem;
-    border-radius: .5rem;
+    padding: 1.5rem 2rem;
+    font-size: 1.6rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    color: #fff;
+    backdrop-filter: blur(10px);
 }
+
+header .search-bar-container #search-bar::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
 header .search-bar-container label{
-    color:#fff;
+    color: #fff;
     cursor: pointer;
-    font-size: 3rem;
-    margin-left: 1.5rem;
+    font-size: 2.5rem;
+    margin-left: 2rem;
+    padding: 1rem;
+    border-radius: 50%;
+    background: var(--primary);
+    transition: var(--transition);
 }
+
 header .search-bar-container label:hover{
-    color: var(--orange);
+    background: var(--primary-dark);
+    transform: scale(1.1);
 }
 
-/* Body sizing and background — match footer so any tiny gap is not visible */
-body{
+/* ENHANCED HOME SECTION */
+.home{
     min-height: 100vh;
-    height: auto;
-    background: #222; /* same dark tone as footer to hide small gaps */
-}
-
-/* LOGIN FORM - cleaned, compact and responsive */
-.login-form-container{
-    position : fixed;
-    top:-120%; left:0;
-    z-index: 10000;
-    min-height: 100vh;
-    width: 100%;
-    background: rgba(0,0,0,.65); /* slightly transparent overlay */
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem; /* allow space on very small screens */
-}
-.login-form-container.active{
-    top:0;
+    flex-direction: column;
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
 }
 
-/* Form card */
-.login-form-container form{
-    margin: 0; /* center handled by container */
-    padding: 2.4rem 3rem;
-    border-radius: .6rem;
-    background: #fff;
-    width: 42rem; /* desktop width */
-    max-width: calc(100% - 3.2rem); /* responsive */
-    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+.home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(45, 45, 45, 0.6));
+    z-index: -1;
+}
+
+.home .content{
+    text-align: center;
+    max-width: 120rem;
+    padding: 4rem;
+    z-index: 2;
     position: relative;
 }
 
-/* Title */
-.login-form-container form h3{
-    font-size: 2.6rem;
-    color: #333;
-    text-transform: unset;
-    text-align: center;
-    margin-bottom: 1.6rem;
-    font-weight: 700;
-}
-
-/* Inputs */
-.login-form-container form .box{
-    width: 100%;
-    padding: 1rem 1.1rem;
-    font-size: 1.6rem;
-    color: #333;
-    margin: 1.2rem 0; /* reduced from 6rem */
-    text-transform: none;
-    border: .12rem solid rgba(0,0,0,.12);
-    border-radius: .35rem;
-    background: #fff;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
-}
-
-/* Focus */
-.login-form-container form .box:focus{
-    border-color: var(--orange);
-    box-shadow: 0 0 0 4px rgba(255,165,0,0.06);
-}
-
-/* Submit button styling inside form */
-.login-form-container form .btn{
-    display: block;
-    width: 100%;
-    padding: 1rem 0;
-    margin-top: 1rem;
-    background: var(--orange);
+.home .content h1{
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
     color: #fff;
-    font-size: 1.7rem;
-    border-radius: .35rem;
-    cursor: pointer;
-    border: none;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+    animation: fadeInUp 1s ease-out;
 }
 
-/* checkbox and labels */
-.login-form-container form .remember-row{
-    display:flex;
-    align-items:center;
-    gap:.6rem;
-    margin: 0.9rem 0;
-    font-size: 1.5rem;
-    color:#333;
-}
-.login-form-container form #remember{
-    width: 1.4rem;
-    height: 1.4rem;
-    accent-color: var(--orange);
-    cursor: pointer;
+.home .content p{
+    font-size: 2.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeInUp 1s ease-out 0.3s both;
 }
 
-/* small helper text and links */
-login-form-container form p{
-    padding: .5rem 0;
-    font-size: 1.4rem;
-    color: #666;
-    margin: .4rem 0;
+.home .content .intro {
+    font-size: 2rem;
+    max-width: 80rem;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
 }
-.login-form-container form p a{
-    color: var(--orange);
+
+/* FLOATING ANIMATION */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* VIDEO CONTAINER ENHANCEMENTS */
+.home .video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.home .video-container video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.3) contrast(1.2);
+}
+
+/* MODERN VIDEO CONTROLS */
+.home .controls{
+    position: absolute;
+    bottom: 8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1.5rem 2rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    gap: 1rem;
+    z-index: 3;
+}
+
+.home .controls .vid-btn{
+    height: 1.5rem;
+    width: 1.5rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.home .controls .vid-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: var(--primary);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.home .controls .vid-btn:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.home .controls .vid-btn.active{
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+}
+
+/* ENHANCED LOGIN FORM */
+.login-form-container{
+    position: fixed;
+    top: -120%; 
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.login-form-container.active{
+    top: 0;
+}
+
+.login-form-container form{
+    padding: 4rem 3rem;
+    border-radius: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    width: 45rem;
+    max-width: calc(100% - 4rem);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-form-container form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+}
+
+.login-form-container form h3{
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 3rem;
     font-weight: 600;
 }
+
+.login-form-container form .box{
+    width: 100%;
+    padding: 1.5rem 2rem;
+    font-size: 1.6rem;
+    color: #fff;
+    margin: 1.5rem 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.login-form-container form .box::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.login-form-container form .box:focus{
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.login-form-container form .btn{
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.login-form-container form .remember-row{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.login-form-container form #remember{
+    width: 1.8rem;
+    height: 1.8rem;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.login-form-container form p{
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.login-form-container form p a{
+    color: var(--primary);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
 .login-form-container form p a:hover{
-    color: #333;
+    color: var(--primary-light);
     text-decoration: underline;
 }
 
-/* Close button (X) - positioned top-right corner of viewport overlay for clear visibility */
 .login-form-container #form-close{
     position: absolute;
-    top: 1.2rem;
-    right: 1.6rem;
-    font-size: 4.2rem;
+    top: 2rem;
+    right: 2rem;
+    font-size: 3rem;
     color: #fff;
     cursor: pointer;
-    background: transparent;
-    line-height: 1;
+    padding: 1rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
 }
 
-/* MENU BAR (hamburger) */
+.login-form-container #form-close:hover{
+    background: rgba(255, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+/* HAMBURGER MENU */
 #menu-bar{
-    color:#fff;
-    border: .1rem solid #fff;
-    border-radius: .5rem;
-    font-size: 3rem;
-    padding: .5rem 1.2rem;
+    color: #fff;
+    border: 2px solid var(--glass-border);
+    border-radius: 10px;
+    font-size: 2.5rem;
+    padding: 1rem 1.5rem;
     cursor: pointer;
-    display: none; /* will show on small screens */
+    display: none;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
 }
 
-/* MOBILE NAVBAR OPEN STATE (hidden by default, shown via .active class and JS toggle) */
-header .navbar.active{
+#menu-bar:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* MODERN FOOTER */
+.site-footer{
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    color: #fff;
+    padding: 6rem 9% 3rem;
+    margin-top: 0;
+    border-top: 1px solid var(--glass-border);
+    position: relative;
+}
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+}
+
+.site-footer > div:first-child{
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
 }
 
-/* media queries: responsive breakpoints */
+.site-footer .logo{
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.site-footer .logo:hover {
+    transform: scale(1.05);
+}
+
+.site-footer .logo span{
+    color: var(--primary);
+}
+
+.site-footer p{
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+    max-width: 35rem;
+    line-height: 1.8;
+}
+
+.site-footer h4{
+    color: var(--primary);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.site-footer ul{
+    list-style: none;
+    font-size: 1.5rem;
+    line-height: 2.5;
+}
+
+.site-footer ul li a{
+    color: rgba(255, 255, 255, 0.8);
+    transition: var(--transition);
+}
+
+.site-footer ul li a:hover{
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+.site-footer .contact-col p{
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+.site-footer .social {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.site-footer .social a{
+    color: #fff;
+    font-size: 2rem;
+    padding: 1rem;
+    background: var(--glass);
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+.site-footer .social a:hover{
+    color: var(--primary);
+    background: rgba(255, 107, 53, 0.1);
+    transform: translateY(-3px);
+}
+
+.site-footer > div:nth-child(2){
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 4rem;
+    padding-top: 3rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.4rem;
+}
+
+/* ENHANCED PAGE BLOCKS */
+.page-block{
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 3rem;
+    border-radius: 15px;
+    color: #fff;
+    margin-bottom: 2rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.page-block:hover::before {
+    transform: scaleX(1);
+}
+
+.page-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.page-block h2, .page-block h3{
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.page-block ul{
+    margin-left: 2rem;
+    font-size: 1.5rem;
+    line-height: 2.2;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.page-block ul li {
+    margin: 1rem 0;
+    position: relative;
+}
+
+.page-block ul li::marker {
+    color: var(--primary);
+}
+
+/* RESPONSIVE DESIGN */
 @media (max-width: 1200px) {
-    header{
-        padding: 1.3rem 6%;
-    }
-    header .navbar{
-        gap: 3rem;
-    }
-    header .navbar a{
-        font-size: 1.6rem;
-    }
+    html { font-size: 55%; }
+    header { padding: 2rem 6%; }
+    section { padding: 6rem 6%; }
 }
 
 @media (max-width: 991px) {
-    header{
-        padding: 1.2rem 5%;
-    }
-    header .navbar{
-        gap: 2.5rem;
-    }
-    header .navbar a{
-        font-size: 1.55rem;
-    }
-    section{
-        padding: 2rem 5%;
-    }
+    html { font-size: 50%; }
+    header { padding: 1.5rem 5%; }
+    section { padding: 5rem 5%; }
+    
+    .home .content h1 { font-size: 5rem; }
+    .home .content p { font-size: 2rem; }
 }
 
-/* Mobile adjustments */
 @media (max-width: 768px) {
-    header{
-        padding: 1rem 4%;
-    }
-
-    /* hide horizontal navbar and use mobile menu */
-    header .navbar{
-        display: none;
-    }
-
-    /* show menu button */
-    #menu-bar{
-        display: block;
-    }
-
-    /* reduce icon spacing */
-    header .icons i{
-        margin-left: 1rem;
-        font-size: 2.2rem;
-    }
-
-    /* smaller logo */
-    header .logo{
-        font-size: 2rem;
-    }
-
-    /* mobile dropdown when menu clicked (use .navbar.active) */
+    header { padding: 1.5rem 4%; }
+    
+    header .navbar { display: none; }
+    #menu-bar { display: block; }
+    
     header .navbar.active{
         display: flex;
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        background: #333;
+        background: rgba(26, 26, 26, 0.98);
+        backdrop-filter: blur(20px);
         flex-direction: column;
         gap: 0;
-        padding: 1rem 2rem;
+        padding: 2rem;
         z-index: 1000;
+        border-top: 1px solid var(--glass-border);
     }
+    
     header .navbar.active a{
-        padding: .9rem 0;
-        border-bottom: 1px solid rgba(255,255,255,.05);
-        color: #fff;
-        font-size: 1.6rem;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        font-size: 1.8rem;
     }
-
-    /* Login form on small screens: narrower, close button moved inside top-right of form */
-    .login-form-container form{
-        width: 92%;
-        padding: 1.6rem 1.6rem;
-    }
-    .login-form-container form h3{
-        font-size: 2.2rem;
-    }
-    .login-form-container #form-close{
-        top: .9rem;
-        right: 1rem;
-        font-size: 3.4rem;
+    
+    .home .content h1 { font-size: 4rem; }
+    .home .content p { font-size: 1.8rem; }
+    
+    .site-footer > div:first-child {
+        flex-direction: column;
+        gap: 3rem;
     }
 }
 
 @media (max-width: 480px) {
-    html{
-        font-size: 50%;
-    }
-    header .logo{
-        font-size: 1.8rem;
-    }
-    header .icons i{
-        font-size: 2rem;
-    }
-
-    /* tighten nav gap when forced to show horizontally for very small widths (rare) */
-    header .navbar{
-        gap: 1.5rem;
-    }
-
-    /* tighten spacing in form on very small phones */
-    .login-form-container form{
-        padding: 1.2rem 1.2rem;
-    }
-    .login-form-container form .box{
-        margin: .9rem 0;
-        font-size: 1.5rem;
-    }
-    .login-form-container form .btn{
-        padding: .85rem 0;
-        font-size: 1.6rem;
-    }
+    html { font-size: 45%; }
+    
+    .home .content { padding: 2rem; }
+    .home .content h1 { font-size: 3.5rem; }
+    
+    .login-form-container form { width: 95%; padding: 3rem 2rem; }
+    
+    .page-block { padding: 2rem; }
 }
 
-/* small UX niceties */
-header .navbar a:focus,
-header .navbar a:active{
-    outline: none;
-    color: var(--orange);
+/* ADDITIONAL MODERN EFFECTS */
+.parallax-element {
+    animation: float 6s ease-in-out infinite;
 }
 
-/* Maintain original home "hero" appearance */
-.home{
-    /* reduce full-viewport height slightly to avoid footer push-gap
-       (subtract estimated header height so section bottom aligns better with footer) */
-    min-height: calc(100vh - 7.4rem);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-flow: column;
-    position: relative;
-    z-index: 0;
-    margin-bottom: 0; /* ensure no extra margins after hero */
-}
-.home .content{
-    text-align: center;
-    max-width: 110rem; /* consistent container width for pages */
-    padding: 3rem; /* keep good spacing inside hero */
-    padding-bottom: 0; /* avoid extra bottom padding adding gap */
+.glow-effect {
+    box-shadow: 0 0 20px var(--primary);
 }
 
-/* Use modifier class to left-align .content for pages with textual layout */
-.content--left{
-    text-align: left;
+.gradient-text {
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-/* Keep hero text sizes consistent */
-.home .content h1{
-    font-size: 4.5rem;
-    color: #fff;
-    text-transform: uppercase;
-    text-shadow: 0 .3rem .5rem rgba(0,0,0,.1);
-}
-.home .content p{
-    font-size: 2.5rem;
-    color: #fff;
-    padding: .5rem 0;
+/* LOADING ANIMATION */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }
 
-/* video defaults */
-.home .video-container video{
-    position: absolute;
-    top: 0; left: 0;
-    z-index: -1;
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-}
-.home .controls{
-    padding: 1rem;
-    border-radius: 5rem;
-    background: rgba(0,0,0,.7);
-    position: relative;
-    top: 10rem;
-}
-.home .controls .vid-btn{
-    height: 2rem;
-    width: 2rem;
-    display:inline-block;
-    border-radius: 50%;
-    background: #fff;
-    cursor: pointer;
-    margin: 0 .5rem;
-}
-.home .controls .vid-btn.active{
-    background: var(--orange);
+.loading {
+    animation: pulse 2s infinite;
 }
 
-/* Footer styles (moved from inline into CSS) */
-.site-footer{
-    background: #222;
-    color: #fff;
-    padding: 3rem 9%;
-    /* remove extra top margin so footer sits directly after content */
-    margin-top: 0;
+/* HOVER EFFECTS FOR INTERACTIVE ELEMENTS */
+.interactive:hover {
+    transform: scale(1.02);
+    transition: var(--transition);
 }
 
-/* The first child div inside footer is used as the main footer container */
-.site-footer > div:first-child{
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-}
-
-/* Logo inside footer */
-.site-footer .logo{
-    color: #fff;
-    font-size: 2.2rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    text-decoration: none;
-}
-.site-footer .logo span{
-    color: var(--orange);
-}
-
-/* Footer paragraph */
-.site-footer p{
-    color: #ddd;
-    margin-top: 1rem;
-    font-size: 1.4rem;
-    max-width: 34rem;
-}
-
-/* Quick links list */
-.site-footer h4{
-    color: var(--orange);
-    font-size: 1.8rem;
-    margin-bottom: .8rem;
-}
-.site-footer ul{
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-size: 1.5rem;
-    color: #fff;
-    line-height: 2.2;
-}
-.site-footer ul li a{
-    color: #fff;
-    text-decoration: none;
-}
-
-/* Contact column */
-.site-footer .contact-col p{
-    color: #ddd;
-    font-size: 1.45rem;
-    margin: .2rem 0;
-}
-.site-footer .social a{
-    color: #fff;
-    margin-right: 1rem;
-}
-
-/* The footer bottom / copyright row (second child div) */
-.site-footer > div:nth-child(2){
-    border-top: 1px solid rgba(255,255,255,0.04);
-    margin-top: 2rem;
-    padding-top: 1.6rem;
-    text-align: center;
-    color: #bbb;
-    font-size: 1.4rem;
-}
-
-/* utility tweaks */
-a.logo:hover, .site-footer ul li a:hover { opacity: 0.9; }
-
-/* small tweaks for pages content blocks used in about/package/contact */
-.page-block{
-    background: rgba(255,255,255,0.04);
-    padding: 2rem;
-    border-radius: .6rem;
-    color: #fff;
-    margin-bottom: 0; /* ensure page blocks do not create extra bottom gap */
-}
-.page-block h2, .page-block h3{
-    color: var(--orange);
-}
-.page-block ul{ margin-left: 1.2rem; font-size: 1.45rem; line-height: 1.8; color: #fff; }
-
-/* Responsive footer stacking */
-@media (max-width: 768px) {
-    .site-footer > div:first-child{
-        gap: 2rem;
-    }
-    .home .content{
-        padding: 2rem;
-    }
+/* FOCUS STATES FOR ACCESSIBILITY */
+*:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
