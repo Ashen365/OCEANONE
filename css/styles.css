@@ -25,6 +25,8 @@ html{
 }
 section{
     padding: 2rem 9%;
+    /* remove extra bottom padding so sections don't create large gaps before footer */
+    padding-bottom: 0;
 }
 .btn{
     display:inline-block;
@@ -120,10 +122,11 @@ header .search-bar-container label:hover{
     color: var(--orange);
 }
 
-/* keep small body so demo area not huge */
+/* Body sizing and background — match footer so any tiny gap is not visible */
 body{
-    min-height: 20rem;
-    height: 300rem;
+    min-height: 100vh;
+    height: auto;
+    background: #222; /* same dark tone as footer to hide small gaps */
 }
 
 /* LOGIN FORM - cleaned, compact and responsive */
@@ -216,7 +219,7 @@ body{
 }
 
 /* small helper text and links */
-.login-form-container form p{
+login-form-container form p{
     padding: .5rem 0;
     font-size: 1.4rem;
     color: #666;
@@ -385,18 +388,33 @@ header .navbar a:active{
     outline: none;
     color: var(--orange);
 }
+
+/* Maintain original home "hero" appearance */
 .home{
-    min-height: 100vh;
+    /* reduce full-viewport height slightly to avoid footer push-gap
+       (subtract estimated header height so section bottom aligns better with footer) */
+    min-height: calc(100vh - 7.4rem);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-flow: column;
     position: relative;
     z-index: 0;
+    margin-bottom: 0; /* ensure no extra margins after hero */
 }
 .home .content{
     text-align: center;
+    max-width: 110rem; /* consistent container width for pages */
+    padding: 3rem; /* keep good spacing inside hero */
+    padding-bottom: 0; /* avoid extra bottom padding adding gap */
 }
+
+/* Use modifier class to left-align .content for pages with textual layout */
+.content--left{
+    text-align: left;
+}
+
+/* Keep hero text sizes consistent */
 .home .content h1{
     font-size: 4.5rem;
     color: #fff;
@@ -408,9 +426,11 @@ header .navbar a:active{
     color: #fff;
     padding: .5rem 0;
 }
+
+/* video defaults */
 .home .video-container video{
     position: absolute;
-    top: 0; left: 0; 
+    top: 0; left: 0;
     z-index: -1;
     height: 100%;
     width: 100%;
@@ -434,4 +454,110 @@ header .navbar a:active{
 }
 .home .controls .vid-btn.active{
     background: var(--orange);
+}
+
+/* Footer styles (moved from inline into CSS) */
+.site-footer{
+    background: #222;
+    color: #fff;
+    padding: 3rem 9%;
+    /* remove extra top margin so footer sits directly after content */
+    margin-top: 0;
+}
+
+/* The first child div inside footer is used as the main footer container */
+.site-footer > div:first-child{
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+/* Logo inside footer */
+.site-footer .logo{
+    color: #fff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.site-footer .logo span{
+    color: var(--orange);
+}
+
+/* Footer paragraph */
+.site-footer p{
+    color: #ddd;
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    max-width: 34rem;
+}
+
+/* Quick links list */
+.site-footer h4{
+    color: var(--orange);
+    font-size: 1.8rem;
+    margin-bottom: .8rem;
+}
+.site-footer ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.5rem;
+    color: #fff;
+    line-height: 2.2;
+}
+.site-footer ul li a{
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Contact column */
+.site-footer .contact-col p{
+    color: #ddd;
+    font-size: 1.45rem;
+    margin: .2rem 0;
+}
+.site-footer .social a{
+    color: #fff;
+    margin-right: 1rem;
+}
+
+/* The footer bottom / copyright row (second child div) */
+.site-footer > div:nth-child(2){
+    border-top: 1px solid rgba(255,255,255,0.04);
+    margin-top: 2rem;
+    padding-top: 1.6rem;
+    text-align: center;
+    color: #bbb;
+    font-size: 1.4rem;
+}
+
+/* utility tweaks */
+a.logo:hover, .site-footer ul li a:hover { opacity: 0.9; }
+
+/* small tweaks for pages content blocks used in about/package/contact */
+.page-block{
+    background: rgba(255,255,255,0.04);
+    padding: 2rem;
+    border-radius: .6rem;
+    color: #fff;
+    margin-bottom: 0; /* ensure page blocks do not create extra bottom gap */
+}
+.page-block h2, .page-block h3{
+    color: var(--orange);
+}
+.page-block ul{ margin-left: 1.2rem; font-size: 1.45rem; line-height: 1.8; color: #fff; }
+
+/* Responsive footer stacking */
+@media (max-width: 768px) {
+    .site-footer > div:first-child{
+        gap: 2rem;
+    }
+    .home .content{
+        padding: 2rem;
+    }
 }
